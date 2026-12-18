@@ -1,0 +1,6 @@
+{
+  "name": "@wellnest/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wellnest backend (Express). Empty placeholder until the next milestone."
+}

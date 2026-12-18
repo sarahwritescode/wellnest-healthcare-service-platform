@@ -1,0 +1,15 @@
+{
+  "name": "@wellnest/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types, validation schemas and constants shared by web and api",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

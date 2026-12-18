@@ -1,0 +1,6 @@
+{
+  "name": "@wellnest/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wellnest frontend (Next.js). Empty placeholder until Milestone 2+."
+}

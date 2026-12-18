@@ -1,0 +1,20 @@
+{
+  "name": "wellnest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wellnest healthcare appointment booking platform (monorepo root)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @wellnest/web dev",
+    "dev:api": "pnpm --filter @wellnest/api dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "workspaces:list": "pnpm -r list --depth -1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
