@@ -1,0 +1,40 @@
+import dotenv from "dotenv";
+import { z } from "zod";
+
+// Load apps/api/.env (pnpm runs scripts from the apps/api folder).
+// quiet: true stops dotenv from printing its own log line.
+dotenv.config({ quiet: true });
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]),
+  PORT: z.coerce.number().int().min(1).max(65535),
+  MONGODB_URI: z
+    .string()
+    .min(1)
+    .refine((v) => v.startsWith("mongodb://") || v.startsWith("mongodb+srv://"), {
+      message: "must start with mongodb:// or mongodb+srv://",
+    }),
+  JWT_SECRET: z.string().min(32, "must be at least 32 characters"),
+  JWT_EXPIRES_IN: z.string().min(1),
+  CLIENT_URL: z.url(),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+function loadEnv(): Env {
+  const result = envSchema.safeParse(process.env);
+  if (!result.success) {
+    // Only variable NAMES and rules are printed, never the values.
+    const problems = result.error.issues
+      .map((issue) => `  - ${issue.path.join(".") || "(unknown)"}: ${issue.message}`)
+      .join("\n");
+    console.error(
+      `Invalid or missing environment variables in apps/api/.env:\n${problems}\n` +
+        "See .env.example at the repo root for the expected variables.",
+    );
+    process.exit(1);
+  }
+  return result.data;
+}
+
+export const env = loadEnv();
