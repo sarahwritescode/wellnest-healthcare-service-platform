@@ -1,0 +1,43 @@
+import { z } from "zod";
+import { REGISTRABLE_ROLES, USER_ROLES } from "../constants";
+
+// Password rules: at least 6 characters, one uppercase and one lowercase letter.
+// The 72-character maximum exists because bcrypt ignores everything after 72 bytes.
+export const passwordSchema = z
+  .string()
+  .min(6, "Password must be at least 6 characters")
+  .max(72, "Password must be at most 72 characters")
+  .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+  .regex(/[a-z]/, "Password must contain at least one lowercase letter");
+
+const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email("Enter a valid email address").max(254));
+
+export const registerSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
+  email: emailSchema,
+  password: passwordSchema,
+  role: z.enum(REGISTRABLE_ROLES).default("patient"),
+});
+
+export const loginSchema = z.object({
+  email: emailSchema,
+  // No strength rules on login: we only check it against the stored hash.
+  password: z.string().min(1, "Password is required").max(72),
+});
+
+export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
+
+// The user object the API sends back (never includes the password hash).
+export const publicUserSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.enum(USER_ROLES),
+  createdAt: z.string(),
+});
+export type PublicUser = z.infer<typeof publicUserSchema>;

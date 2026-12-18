@@ -1,0 +1,11 @@
+// Constants used by both the web app and the API.
+
+export const USER_ROLES = ["patient", "doctor", "admin"] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+
+// Only these roles may be chosen on the public registration form.
+// "admin" is deliberately missing: admins are never created through the public API.
+export const REGISTRABLE_ROLES = ["patient", "doctor"] as const;
+export type RegistrableRole = (typeof REGISTRABLE_ROLES)[number];
+
+export const AUTH_COOKIE_NAME = "wellnest_token";

@@ -15,7 +15,7 @@ const envSchema = z.object({
       message: "must start with mongodb:// or mongodb+srv://",
     }),
   JWT_SECRET: z.string().min(32, "must be at least 32 characters"),
-  JWT_EXPIRES_IN: z.string().min(1),
+  JWT_EXPIRES_IN: z.string().regex(/^\d+[smhd]$/, "must look like 15m, 12h or 7d"),
   CLIENT_URL: z.url(),
 });
 
@@ -38,3 +38,6 @@ function loadEnv(): Env {
 }
 
 export const env = loadEnv();
+
+// "http://localhost:3000/" -> "http://localhost:3000" (the exact form browsers send in the Origin header)
+export const CLIENT_ORIGIN = new URL(env.CLIENT_URL).origin;
