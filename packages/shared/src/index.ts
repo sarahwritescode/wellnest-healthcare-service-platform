@@ -7,3 +7,4 @@ export * from "./constants";
 export * from "./schemas/auth";
 export * from "./schemas/doctor";
 export * from "./schemas/slot";
+export * from "./schemas/appointment";

@@ -26,3 +26,9 @@ export type DoctorStatus = (typeof DOCTOR_STATUSES)[number];
 
 export const SLOT_MODES = ["online", "in-person"] as const;
 export type SlotMode = (typeof SLOT_MODES)[number];
+
+// pending = booked but not paid, confirmed = paid.
+export const APPOINTMENT_STATUSES = ["pending", "confirmed", "in-progress", "completed", "cancelled"] as const;
+export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
+export const PAYMENT_STATUSES = ["unpaid", "paid"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
