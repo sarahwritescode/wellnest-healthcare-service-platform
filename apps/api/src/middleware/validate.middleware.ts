@@ -22,3 +22,21 @@ export const validateBody =
     req.body = result.data;
     next();
   };
+
+// Same idea for the values after "?" in the address. Express does not allow replacing req.query,
+// so the cleaned values are put in res.locals.query instead.
+export const validateQuery =
+  (schema: ZodType): RequestHandler =>
+  (req, res, next) => {
+    const result = schema.safeParse(req.query);
+    if (!result.success) {
+      res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        errors: result.error.issues.map((i) => ({ field: i.path.join("."), message: i.message })),
+      });
+      return;
+    }
+    res.locals.query = result.data;
+    next();
+  };

@@ -21,3 +21,28 @@ export const doctorProfileSchema = z.object({
 });
 
 export type DoctorProfileInput = z.infer<typeof doctorProfileSchema>;
+
+export const DOCTOR_SORTS = ["newest", "fee_asc", "fee_desc", "experience"] as const;
+
+// Values in a web address are always text, and an empty box arrives as "".
+// This turns "" into "not given" before checking.
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+
+export const doctorSearchSchema = z
+  .object({
+    search: optional(z.string().trim().max(80)), // part of the doctor's name
+    department: optional(z.enum(DEPARTMENTS)),
+    city: optional(z.string().trim().max(80)),
+    minFee: optional(z.coerce.number().min(0)),
+    maxFee: optional(z.coerce.number().min(0)),
+    sort: z.enum(DOCTOR_SORTS).default("newest"),
+    page: z.coerce.number().int().min(1).max(1000).default(1),
+    limit: z.coerce.number().int().min(1).max(50).default(9),
+  })
+  .refine((q) => q.minFee === undefined || q.maxFee === undefined || q.minFee <= q.maxFee, {
+    path: ["maxFee"],
+    message: "Maximum fee must not be lower than minimum fee",
+  });
+
+export type DoctorSearch = z.infer<typeof doctorSearchSchema>;

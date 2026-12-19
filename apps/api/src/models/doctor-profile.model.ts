@@ -35,4 +35,7 @@ const doctorProfileSchema = new Schema(
   },
 );
 
+// Makes the common searches faster.
+doctorProfileSchema.index({ status: 1, department: 1, consultationFee: 1 });
+
 export const DoctorProfile = model("DoctorProfile", doctorProfileSchema);
