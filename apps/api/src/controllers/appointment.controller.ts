@@ -5,6 +5,7 @@ import { Appointment } from "../models/appointment.model";
 import { DoctorProfile } from "../models/doctor-profile.model";
 import { Slot } from "../models/slot.model";
 import { User } from "../models/user.model";
+import { closeOpenCheckouts } from "../services/payment.service";
 import { AppError } from "../utils/app-error";
 
 const NOT_FOUND = "Appointment not found";
@@ -69,6 +70,7 @@ export async function cancelAppointment(req: Request, res: Response): Promise<vo
   const id = String(req.params.id);
   if (!mongoose.isValidObjectId(id)) throw new AppError(404, NOT_FOUND);
   const mine = { _id: id, patient: req.user!.id };
+  if (await Appointment.exists(mine)) await closeOpenCheckouts(id);
 
   let appointment;
   await mongoose.connection.transaction(async (session) => {

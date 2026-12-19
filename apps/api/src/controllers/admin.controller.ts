@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
-import type { AdminDoctorList, AdminUserList, DoctorReview, UserUpdate } from "@wellnest/shared";
+import type { AdminDoctorList, AdminUserList, DoctorReview, UserUpdate, PageQuery } from "@wellnest/shared";
 import { DoctorProfile } from "../models/doctor-profile.model";
+import { Payment } from "../models/payment.model";
 import { User } from "../models/user.model";
 import { AppError } from "../utils/app-error";
 import { escapeRegex } from "../utils/escape-regex";
@@ -64,4 +65,20 @@ export async function updateUser(req: Request, res: Response): Promise<void> {
     : null;
   if (!user) throw new AppError(404, "User not found");
   res.json({ success: true, message: "User updated", data: { user } });
+}
+
+// Transaction audit: every payment that reached Stripe.
+export async function listPayments(_req: Request, res: Response): Promise<void> {
+  const { page, limit } = res.locals.query as PageQuery;
+  const filter = { status: { $ne: "unpaid" as const } };
+  const [payments, total] = await Promise.all([
+    Payment.find(filter)
+      .sort({ paidAt: -1, _id: 1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .populate("patient", "name email")
+      .populate("doctor", "name"),
+    Payment.countDocuments(filter),
+  ]);
+  res.json({ success: true, message: "Payments", data: { payments, pagination: pageInfo(page, limit, total) } });
 }

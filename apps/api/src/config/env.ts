@@ -17,6 +17,10 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, "must be at least 32 characters"),
   JWT_EXPIRES_IN: z.string().regex(/^\d+[smhd]$/, "must look like 15m, 12h or 7d"),
   CLIENT_URL: z.url(),
+  // Only TEST keys are accepted, so this project can never charge real money.
+  STRIPE_SECRET_KEY: z.string().startsWith("sk_test_", "must be a Stripe TEST key (sk_test_...)"),
+  // Optional: only needed when Stripe itself calls our webhook (after deployment).
+  STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

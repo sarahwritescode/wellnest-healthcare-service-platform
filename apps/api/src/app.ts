@@ -10,6 +10,8 @@ import { doctorRouter } from "./routes/doctor.routes";
 import { slotRouter } from "./routes/slot.routes";
 import { appointmentRouter } from "./routes/appointment.routes";
 import { adminRouter } from "./routes/admin.routes";
+import { paymentRouter } from "./routes/payment.routes";
+import { stripeWebhook } from "./controllers/payment.controller";
 import { healthRouter } from "./routes/health.routes";
 import { notFoundHandler } from "./middleware/not-found.middleware";
 import { errorHandler } from "./middleware/error.middleware";
@@ -27,6 +29,8 @@ app.use(
     message: { success: false, message: "Too many requests, please try again later" },
   }),
 );
+// Before express.json: Stripe signs the raw bytes of the request.
+app.post("/api/v1/payments/webhook", express.raw({ type: "application/json" }), stripeWebhook);
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 app.use(requireTrustedOrigin);
@@ -37,6 +41,7 @@ app.use("/api/v1/doctors", doctorRouter);
 app.use("/api/v1/slots", slotRouter);
 app.use("/api/v1/appointments", appointmentRouter);
 app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/payments", paymentRouter);
 
 // Must come after all routes.
 app.use(notFoundHandler);

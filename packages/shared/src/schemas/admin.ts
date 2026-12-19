@@ -6,6 +6,7 @@ const paging = {
   limit: z.coerce.number().int().min(1).max(50).default(20),
 };
 
+export const pageSchema = z.object(paging);
 export const adminDoctorListSchema = z.object({ status: z.enum(DOCTOR_STATUSES).optional(), ...paging });
 export const adminUserListSchema = z.object({
   role: z.enum(USER_ROLES).optional(),
@@ -20,6 +21,7 @@ export const userUpdateSchema = z
   .object({ isActive: z.boolean().optional(), role: z.enum(USER_ROLES).optional() })
   .refine((u) => u.isActive !== undefined || u.role !== undefined, { message: "Nothing to change" });
 
+export type PageQuery = z.infer<typeof pageSchema>;
 export type AdminDoctorList = z.infer<typeof adminDoctorListSchema>;
 export type AdminUserList = z.infer<typeof adminUserListSchema>;
 export type DoctorReview = z.infer<typeof doctorReviewSchema>;

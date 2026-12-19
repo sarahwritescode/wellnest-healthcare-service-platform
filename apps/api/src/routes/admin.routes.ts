@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { adminDoctorListSchema, adminUserListSchema, doctorReviewSchema, userUpdateSchema } from "@wellnest/shared";
+import { adminDoctorListSchema, adminUserListSchema, doctorReviewSchema, userUpdateSchema, pageSchema } from "@wellnest/shared";
 import { authenticate, authorize } from "../middleware/auth.middleware";
 import { validateBody, validateQuery } from "../middleware/validate.middleware";
-import { listDoctors, listUsers, reviewDoctor, updateUser } from "../controllers/admin.controller";
+import { listDoctors, listPayments, listUsers, reviewDoctor, updateUser } from "../controllers/admin.controller";
 
 export const adminRouter = Router();
 
@@ -13,3 +13,4 @@ adminRouter.get("/doctors", validateQuery(adminDoctorListSchema), listDoctors);
 adminRouter.patch("/doctors/:id/status", validateBody(doctorReviewSchema), reviewDoctor);
 adminRouter.get("/users", validateQuery(adminUserListSchema), listUsers);
 adminRouter.patch("/users/:id", validateBody(userUpdateSchema), updateUser);
+adminRouter.get("/payments", validateQuery(pageSchema), listPayments);

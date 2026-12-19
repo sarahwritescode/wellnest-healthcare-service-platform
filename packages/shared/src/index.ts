@@ -9,3 +9,4 @@ export * from "./schemas/doctor";
 export * from "./schemas/slot";
 export * from "./schemas/appointment";
 export * from "./schemas/admin";
+export * from "./schemas/payment";
