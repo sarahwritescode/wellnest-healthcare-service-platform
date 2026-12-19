@@ -5,3 +5,4 @@ export const WELLNEST_TEST_CONSTANT = "wellnest-shared-ok";
 
 export * from "./constants";
 export * from "./schemas/auth";
+export * from "./schemas/doctor";

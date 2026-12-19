@@ -9,3 +9,17 @@ export const REGISTRABLE_ROLES = ["patient", "doctor"] as const;
 export type RegistrableRole = (typeof REGISTRABLE_ROLES)[number];
 
 export const AUTH_COOKIE_NAME = "wellnest_token";
+
+export const DEPARTMENTS = [
+  "Cardiology",
+  "Neurology",
+  "Pediatrics",
+  "Dermatology",
+  "Orthopedics",
+  "General Medicine",
+] as const;
+export type Department = (typeof DEPARTMENTS)[number];
+
+// A doctor profile starts as "pending" until an admin reviews it.
+export const DOCTOR_STATUSES = ["pending", "approved", "rejected"] as const;
+export type DoctorStatus = (typeof DOCTOR_STATUSES)[number];
