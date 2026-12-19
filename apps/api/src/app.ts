@@ -10,6 +10,8 @@ import { doctorRouter } from "./routes/doctor.routes";
 import { slotRouter } from "./routes/slot.routes";
 import { appointmentRouter } from "./routes/appointment.routes";
 import { adminRouter } from "./routes/admin.routes";
+import { reviewRouter } from "./routes/review.routes";
+import { analyticsRouter } from "./routes/analytics.routes";
 import { paymentRouter } from "./routes/payment.routes";
 import { stripeWebhook } from "./controllers/payment.controller";
 import { healthRouter } from "./routes/health.routes";
@@ -41,6 +43,8 @@ app.use("/api/v1/doctors", doctorRouter);
 app.use("/api/v1/slots", slotRouter);
 app.use("/api/v1/appointments", appointmentRouter);
 app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/reviews", reviewRouter);
+app.use("/api/v1/analytics", analyticsRouter);
 app.use("/api/v1/payments", paymentRouter);
 
 // Must come after all routes.
