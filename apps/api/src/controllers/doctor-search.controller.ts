@@ -5,6 +5,7 @@ import { DoctorProfile } from "../models/doctor-profile.model";
 import { Slot } from "../models/slot.model";
 import { User } from "../models/user.model";
 import { AppError } from "../utils/app-error";
+import { escapeRegex } from "../utils/escape-regex";
 
 // Only these fields are shown to the public. License details stay private.
 const PUBLIC_FIELDS = "user department city consultationFee experienceYears qualifications clinicName bio imageUrl";
@@ -16,15 +17,12 @@ const SORT_ORDERS = {
   experience: { experienceYears: -1 },
 } as const;
 
-// Makes typed text safe to use in a pattern, so characters like ( or * have no special meaning.
-const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
 export async function searchDoctors(_req: Request, res: Response): Promise<void> {
   const { search, department, city, minFee, maxFee, sort, page, limit } = res.locals.query as DoctorSearch;
 
-  // Suspended doctors are hidden.
-  const suspended = await User.find({ role: "doctor", isActive: false }).distinct("_id");
-  const conditions: Record<string, unknown>[] = [{ status: "approved" }, { user: { $nin: suspended } }];
+  // Only active accounts that still have the doctor role are shown.
+  const visible = await User.find({ role: "doctor", isActive: true }).distinct("_id");
+  const conditions: Record<string, unknown>[] = [{ status: "approved" }, { user: { $in: visible } }];
 
   if (search) {
     const matches = await User.find({ role: "doctor", name: new RegExp(escapeRegex(search), "i") }).distinct("_id");
@@ -63,7 +61,7 @@ export async function getDoctor(req: Request, res: Response): Promise<void> {
     : null;
   if (!doctor) throw new AppError(404, "Doctor not found");
 
-  const user = await User.findOne({ _id: doctor.user, isActive: true }).select("name");
+  const user = await User.findOne({ _id: doctor.user, role: "doctor", isActive: true }).select("name");
   if (!user) throw new AppError(404, "Doctor not found");
 
   const slots = await Slot.find({ doctor: user._id, isBooked: false, startTime: { $gt: new Date() } })

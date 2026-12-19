@@ -9,6 +9,7 @@ import { authRouter } from "./routes/auth.routes";
 import { doctorRouter } from "./routes/doctor.routes";
 import { slotRouter } from "./routes/slot.routes";
 import { appointmentRouter } from "./routes/appointment.routes";
+import { adminRouter } from "./routes/admin.routes";
 import { healthRouter } from "./routes/health.routes";
 import { notFoundHandler } from "./middleware/not-found.middleware";
 import { errorHandler } from "./middleware/error.middleware";
@@ -35,6 +36,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/doctors", doctorRouter);
 app.use("/api/v1/slots", slotRouter);
 app.use("/api/v1/appointments", appointmentRouter);
+app.use("/api/v1/admin", adminRouter);
 
 // Must come after all routes.
 app.use(notFoundHandler);

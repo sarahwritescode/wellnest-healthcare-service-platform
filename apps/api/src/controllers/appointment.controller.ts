@@ -25,7 +25,7 @@ export async function bookAppointment(req: Request, res: Response): Promise<void
     if (!slot) throw new AppError(409, "This time slot is no longer available");
 
     const approved = await DoctorProfile.exists({ user: slot.doctor, status: "approved" }).session(session);
-    const active = await User.exists({ _id: slot.doctor, isActive: true }).session(session);
+    const active = await User.exists({ _id: slot.doctor, role: "doctor", isActive: true }).session(session);
     // Throwing cancels the transaction, so the slot becomes free again.
     if (!approved || !active) throw new AppError(409, "This doctor is not accepting bookings");
 
