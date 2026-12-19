@@ -7,6 +7,7 @@ import { CLIENT_ORIGIN } from "./config/env";
 import { requireTrustedOrigin } from "./middleware/csrf.middleware";
 import { authRouter } from "./routes/auth.routes";
 import { doctorRouter } from "./routes/doctor.routes";
+import { slotRouter } from "./routes/slot.routes";
 import { healthRouter } from "./routes/health.routes";
 import { notFoundHandler } from "./middleware/not-found.middleware";
 import { errorHandler } from "./middleware/error.middleware";
@@ -31,6 +32,7 @@ app.use(requireTrustedOrigin);
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/doctors", doctorRouter);
+app.use("/api/v1/slots", slotRouter);
 
 // Must come after all routes.
 app.use(notFoundHandler);

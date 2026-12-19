@@ -23,3 +23,6 @@ export type Department = (typeof DEPARTMENTS)[number];
 // A doctor profile starts as "pending" until an admin reviews it.
 export const DOCTOR_STATUSES = ["pending", "approved", "rejected"] as const;
 export type DoctorStatus = (typeof DOCTOR_STATUSES)[number];
+
+export const SLOT_MODES = ["online", "in-person"] as const;
+export type SlotMode = (typeof SLOT_MODES)[number];

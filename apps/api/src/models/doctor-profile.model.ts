@@ -18,6 +18,8 @@ const doctorProfileSchema = new Schema(
     bio: String,
     imageUrl: String,
     status: { type: String, enum: DOCTOR_STATUSES, default: "pending", required: true },
+    // Counter used to make slot changes wait their turn (see slot.controller.ts).
+    slotRevision: { type: Number, default: 0 },
   },
   {
     timestamps: true,
@@ -26,6 +28,7 @@ const doctorProfileSchema = new Schema(
         ret.id = String(ret._id);
         delete ret._id;
         delete ret.__v;
+        delete ret.slotRevision;
         return ret;
       },
     },
