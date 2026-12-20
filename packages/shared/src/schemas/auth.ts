@@ -21,6 +21,11 @@ export const registerSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
   role: z.enum(REGISTRABLE_ROLES).default("patient"),
+  // Optional picture link. Only https, so nobody can save a "javascript:" link.
+  avatarUrl: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.url({ protocol: /^https$/, error: "Enter a link that starts with https://" }).max(500).optional(),
+  ),
 });
 
 export const loginSchema = z.object({
@@ -38,6 +43,7 @@ export const publicUserSchema = z.object({
   name: z.string(),
   email: z.string(),
   role: z.enum(USER_ROLES),
+  avatarUrl: z.string().optional(),
   createdAt: z.string(),
 });
 export type PublicUser = z.infer<typeof publicUserSchema>;

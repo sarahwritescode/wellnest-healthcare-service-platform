@@ -12,6 +12,7 @@ const userSchema = new Schema(
     role: { type: String, enum: USER_ROLES, default: "patient", required: true },
     // Lets an admin suspend an account later without deleting it.
     isActive: { type: Boolean, default: true },
+    avatarUrl: String,
   },
   {
     timestamps: true,

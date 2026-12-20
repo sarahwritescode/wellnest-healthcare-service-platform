@@ -20,11 +20,11 @@ function startSession(res: Response, userId: string, role: RegisterInput["role"]
 }
 
 export async function register(req: Request, res: Response): Promise<void> {
-  const { name, email, password, role } = req.body as RegisterInput;
+  const { name, email, password, role, avatarUrl } = req.body as RegisterInput;
 
   const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
   try {
-    const user = await User.create({ name, email, passwordHash, role });
+    const user = await User.create({ name, email, passwordHash, role, avatarUrl });
     startSession(res, user.id, user.role);
     res.status(201).json({ success: true, message: "Account created", data: { user } });
   } catch (err) {
