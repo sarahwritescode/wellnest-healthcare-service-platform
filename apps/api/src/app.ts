@@ -3,7 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { rateLimit } from "express-rate-limit";
-import { CLIENT_ORIGIN } from "./config/env";
+import { CLIENT_ORIGIN, env } from "./config/env";
 import { requireTrustedOrigin } from "./middleware/csrf.middleware";
 import { authRouter } from "./routes/auth.routes";
 import { doctorRouter } from "./routes/doctor.routes";
@@ -20,12 +20,16 @@ import { errorHandler } from "./middleware/error.middleware";
 
 export const app = express();
 
+// Behind a hosting service, read the visitor address from the proxy, for rate limiting.
+app.set("trust proxy", env.TRUST_PROXY_HOPS);
+
 app.use(helmet());
 app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 300,
+    // Visitors arriving through the website share few addresses, so this is generous.
+    limit: 1000,
     standardHeaders: "draft-7",
     legacyHeaders: false,
     message: { success: false, message: "Too many requests, please try again later" },

@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// On Vercel a missing API_URL would silently point the live site at "localhost", so stop the build.
+if (process.env.VERCEL && !process.env.API_URL) throw new Error("Set API_URL in the Vercel project settings");
+
 const API_URL = process.env.API_URL ?? "http://localhost:4000";
 
 const nextConfig: NextConfig = {
