@@ -15,3 +15,15 @@ export type Doctor = {
 export type Slot = { id: string; startTime: string; endTime: string; fee: number; mode: "online" | "in-person" };
 
 export type Pagination = { page: number; limit: number; total: number; totalPages: number };
+
+export type Appointment = {
+  id: string;
+  doctorName: string;
+  clinicName?: string;
+  startTime: string;
+  endTime: string;
+  fee: number;
+  mode: "online" | "in-person";
+  status: "pending" | "confirmed" | "in-progress" | "completed" | "cancelled";
+  paymentStatus: "unpaid" | "paid";
+};

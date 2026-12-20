@@ -11,7 +11,7 @@ import { PasswordField } from "@/components/auth/password-field";
 import { Button } from "@/components/ui/button";
 import { fieldErrors } from "@/lib/form";
 
-export function LoginForm() {
+export function LoginForm({ returnTo }: { returnTo: string }) {
   const { login } = useAuth();
   const router = useRouter();
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -28,7 +28,7 @@ export function LoginForm() {
     try {
       const user = await login(result.data);
       toast.success(`Welcome back, ${user.name}`);
-      router.push("/"); // will go to the role's dashboard once dashboards exist
+      router.push(returnTo);
     } catch (error) {
       toast.error((error as Error).message);
       setBusy(false);

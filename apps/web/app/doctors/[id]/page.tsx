@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Briefcase, GraduationCap, MapPin } from "lucide-react";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
-import { SlotList } from "@/components/doctors/slot-list";
+import { BookingPanel } from "@/components/booking/booking-panel";
 import { serverApi } from "@/lib/server-api";
 import type { Doctor, Slot } from "@/lib/types";
 
@@ -52,8 +52,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
         <aside className="h-fit rounded-2xl border bg-card p-6">
           <h2 className="mb-4 font-serif text-2xl text-forest">Available times</h2>
-          <SlotList slots={slots} />
-          <p className="mt-5 text-xs text-muted-foreground">Online booking will open here soon.</p>
+          <BookingPanel slots={slots} doctorId={doctor.id} />
         </aside>
       </div>
     </div>
