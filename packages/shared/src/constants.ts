@@ -16,6 +16,7 @@ export const DEPARTMENTS = [
   "Pediatrics",
   "Dermatology",
   "Orthopedics",
+  "Dentistry",
   "General Medicine",
 ] as const;
 export type Department = (typeof DEPARTMENTS)[number];

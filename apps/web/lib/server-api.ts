@@ -1,0 +1,9 @@
+// Used by pages that are built on the server. They can call Express directly.
+const API_URL = process.env.API_URL ?? "http://localhost:4000";
+
+export async function serverApi(path: string) {
+  // no-store: always show the latest doctors and free times, never a saved copy.
+  const response = await fetch(`${API_URL}/api/v1${path}`, { cache: "no-store" });
+  const json = await response.json();
+  return { status: response.status, data: json.data, errors: json.errors as { message: string }[] | undefined };
+}
