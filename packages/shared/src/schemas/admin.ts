@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DOCTOR_STATUSES, USER_ROLES } from "../constants";
+import { APPOINTMENT_STATUSES, DOCTOR_STATUSES, USER_ROLES } from "../constants";
 
 const paging = {
   page: z.coerce.number().int().min(1).max(1000).default(1),
@@ -14,6 +14,8 @@ export const adminUserListSchema = z.object({
   ...paging,
 });
 
+export const adminAppointmentListSchema = z.object({ status: z.enum(APPOINTMENT_STATUSES).optional(), ...paging });
+
 export const doctorReviewSchema = z.object({ status: z.enum(["approved", "rejected"]) });
 
 // Suspend or reactivate (isActive), and/or change the role.
@@ -23,6 +25,7 @@ export const userUpdateSchema = z
 
 export type PageQuery = z.infer<typeof pageSchema>;
 export type AdminDoctorList = z.infer<typeof adminDoctorListSchema>;
+export type AdminAppointmentList = z.infer<typeof adminAppointmentListSchema>;
 export type AdminUserList = z.infer<typeof adminUserListSchema>;
 export type DoctorReview = z.infer<typeof doctorReviewSchema>;
 export type UserUpdate = z.infer<typeof userUpdateSchema>;

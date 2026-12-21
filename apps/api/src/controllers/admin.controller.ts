@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
-import type { AdminDoctorList, AdminUserList, DoctorReview, UserUpdate, PageQuery } from "@wellnest/shared";
+import type { AdminAppointmentList, AdminDoctorList, AdminUserList, DoctorReview, UserUpdate, PageQuery } from "@wellnest/shared";
+import { Appointment } from "../models/appointment.model";
 import { DoctorProfile } from "../models/doctor-profile.model";
 import { Payment } from "../models/payment.model";
 import { User } from "../models/user.model";
@@ -81,4 +82,18 @@ export async function listPayments(_req: Request, res: Response): Promise<void> 
     Payment.countDocuments(filter),
   ]);
   res.json({ success: true, message: "Payments", data: { payments, pagination: pageInfo(page, limit, total) } });
+}
+
+// Every appointment on the platform, newest first, optionally only one status.
+export async function listAppointments(_req: Request, res: Response): Promise<void> {
+  const { status, page, limit } = res.locals.query as AdminAppointmentList;
+  const filter = status ? { status } : {};
+  const [appointments, total] = await Promise.all([
+    Appointment.find(filter)
+      .sort({ startTime: -1, _id: 1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Appointment.countDocuments(filter),
+  ]);
+  res.json({ success: true, message: "Appointments", data: { appointments, pagination: pageInfo(page, limit, total) } });
 }

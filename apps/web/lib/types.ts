@@ -58,3 +58,37 @@ export type OperatorStats = {
   revenueByMonth: { month: string; revenue: number }[];
   appointmentsByMonth: { month: string; appointments: number }[];
 };
+
+// ---- Admin ----
+export type AdminDoctor = Omit<OwnProfile, "bio" | "imageUrl"> & { user: { id: string; name: string; email: string; isActive: boolean } };
+
+export type AdminUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: "patient" | "doctor" | "admin";
+  isActive: boolean;
+  createdAt: string;
+};
+
+export type AdminPayment = {
+  id: string;
+  amount: number;
+  currency: string;
+  status: "unpaid" | "paid" | "refund_due" | "refunded";
+  paidAt?: string;
+  receiptUrl?: string;
+  patient: { name: string; email: string } | null;
+  doctor: { name: string } | null;
+};
+
+export type AdminAppointment = Appointment & { patientName: string };
+
+export type AdminStats = {
+  totalRevenue: number;
+  totalUsers: number;
+  activeAppointments: number;
+  topSpecialties: { department: string; appointments: number }[];
+  revenueByMonth: { month: string; revenue: number }[];
+  appointmentsByMonth: { month: string; appointments: number }[];
+};

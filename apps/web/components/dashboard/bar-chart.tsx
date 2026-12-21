@@ -22,7 +22,7 @@ export function BarChart({
           {data.map((d) => (
             <li key={d.month} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
               <span className="mb-1 text-xs font-semibold">{format(d.value)}</span>
-              <div className="rounded-t-md bg-primary" style={{ height: `${Math.max((d.value / max) * 100, 4)}%` }} />
+              <div className="mx-auto w-full max-w-16 rounded-t-md bg-primary" style={{ height: `${Math.max((d.value / max) * 100, 4)}%` }} />
               <span className="mt-2 text-xs text-muted-foreground">{monthLabel(d.month)}</span>
             </li>
           ))}
