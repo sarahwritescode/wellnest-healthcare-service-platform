@@ -27,3 +27,34 @@ export type Appointment = {
   status: "pending" | "confirmed" | "in-progress" | "completed" | "cancelled";
   paymentStatus: "unpaid" | "paid";
 };
+
+// What a doctor sees in their patient queue: an appointment plus the patient's details.
+export type QueueAppointment = Appointment & { patientName: string; symptoms?: string };
+
+// A doctor's own slot. "isBooked" slots can no longer be changed or removed.
+export type MySlot = Slot & { isBooked: boolean };
+
+// A doctor's own professional profile. "status" is decided by an admin, never by the doctor.
+export type OwnProfile = {
+  id: string;
+  department: string;
+  city: string;
+  consultationFee: number;
+  experienceYears: number;
+  qualifications: string;
+  licenseNumber: string;
+  licenseDocumentUrl?: string;
+  clinicName?: string;
+  bio?: string;
+  imageUrl?: string;
+  status: "pending" | "approved" | "rejected";
+};
+
+export type OperatorStats = {
+  totalRevenue: number;
+  totalAppointments: number;
+  averageRating: number | null;
+  reviewCount: number;
+  revenueByMonth: { month: string; revenue: number }[];
+  appointmentsByMonth: { month: string; appointments: number }[];
+};
