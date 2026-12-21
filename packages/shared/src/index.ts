@@ -11,3 +11,4 @@ export * from "./schemas/appointment";
 export * from "./schemas/admin";
 export * from "./schemas/payment";
 export * from "./schemas/review";
+export * from "./schemas/contact";

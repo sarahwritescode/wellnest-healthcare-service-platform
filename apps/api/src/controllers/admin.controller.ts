@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import mongoose from "mongoose";
 import type { AdminAppointmentList, AdminDoctorList, AdminUserList, DoctorReview, UserUpdate, PageQuery } from "@wellnest/shared";
 import { Appointment } from "../models/appointment.model";
+import { ContactMessage } from "../models/contact-message.model";
 import { DoctorProfile } from "../models/doctor-profile.model";
 import { Payment } from "../models/payment.model";
 import { User } from "../models/user.model";
@@ -96,4 +97,17 @@ export async function listAppointments(_req: Request, res: Response): Promise<vo
     Appointment.countDocuments(filter),
   ]);
   res.json({ success: true, message: "Appointments", data: { appointments, pagination: pageInfo(page, limit, total) } });
+}
+
+// Messages sent through the Contact page, newest first.
+export async function listMessages(_req: Request, res: Response): Promise<void> {
+  const { page, limit } = res.locals.query as PageQuery;
+  const [messages, total] = await Promise.all([
+    ContactMessage.find()
+      .sort({ createdAt: -1, _id: 1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    ContactMessage.countDocuments(),
+  ]);
+  res.json({ success: true, message: "Messages", data: { messages, pagination: pageInfo(page, limit, total) } });
 }

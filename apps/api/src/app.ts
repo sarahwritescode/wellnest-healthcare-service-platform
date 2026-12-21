@@ -13,6 +13,7 @@ import { adminRouter } from "./routes/admin.routes";
 import { reviewRouter } from "./routes/review.routes";
 import { analyticsRouter } from "./routes/analytics.routes";
 import { paymentRouter } from "./routes/payment.routes";
+import { contactRouter } from "./routes/contact.routes";
 import { stripeWebhook } from "./controllers/payment.controller";
 import { healthRouter } from "./routes/health.routes";
 import { notFoundHandler } from "./middleware/not-found.middleware";
@@ -50,6 +51,7 @@ app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/reviews", reviewRouter);
 app.use("/api/v1/analytics", analyticsRouter);
 app.use("/api/v1/payments", paymentRouter);
+app.use("/api/v1/contact", contactRouter);
 
 // Must come after all routes.
 app.use(notFoundHandler);

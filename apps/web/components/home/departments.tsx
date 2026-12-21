@@ -1,17 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Baby, Bone, Brain, HeartPulse, Smile, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
-import { DEPARTMENTS, type Department } from "@wellnest/shared";
+import { ArrowRight } from "lucide-react";
+import { DEPARTMENTS } from "@wellnest/shared";
 import { Reveal } from "@/components/home/reveal";
-
-const INFO: Record<Department, { icon: LucideIcon; text: string }> = {
-  Cardiology: { icon: HeartPulse, text: "Heart health, blood pressure and check-ups." },
-  Neurology: { icon: Brain, text: "Headaches, nerves, sleep and memory." },
-  Pediatrics: { icon: Baby, text: "Gentle care for babies, children and teens." },
-  Dermatology: { icon: Sparkles, text: "Skin, hair and nail concerns." },
-  Orthopedics: { icon: Bone, text: "Bones, joints, sports injuries and back pain." },
-  Dentistry: { icon: Smile, text: "Cleanings, fillings and a healthy smile." },
-  "General Medicine": { icon: Stethoscope, text: "A first stop for everyday health questions." },
-};
+import { DEPARTMENT_INFO } from "@/lib/departments";
 
 export function Departments() {
   return (
@@ -23,7 +14,7 @@ export function Departments() {
       </Reveal>
       <ul className="flex flex-wrap justify-center gap-5">
         {DEPARTMENTS.map((name, i) => {
-          const { icon: Icon, text } = INFO[name];
+          const { icon: Icon, text } = DEPARTMENT_INFO[name];
           return (
             <li key={name} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]">
               <Reveal delay={i * 70} className="h-full">

@@ -92,3 +92,5 @@ export type AdminStats = {
   revenueByMonth: { month: string; revenue: number }[];
   appointmentsByMonth: { month: string; appointments: number }[];
 };
+
+export type AdminMessage = { id: string; name: string; email: string; subject: string; message: string; createdAt: string };

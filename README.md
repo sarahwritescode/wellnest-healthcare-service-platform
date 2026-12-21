@@ -33,6 +33,8 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 
 ### Everyone
 - Home page with search, departments, how it works, featured doctors, live stats and a testimonial slider, with scroll and hover animations (they switch off for visitors who prefer reduced motion)
+- Departments page with the number of verified doctors in each, common reasons to visit, and a link to the filtered doctor list
+- About page (mission, values, how doctors are verified) and Contact page (validated form with a spam trap and rate limit, contact details, OpenStreetMap map; the map location and email address are samples)
 - Find Specialists: filter by department and city, sort by fee or experience, paginated results
 - Doctor profile page with qualifications, clinic, fee and the free time slots
 - Responsive layout (phone, tablet, desktop), navbar and footer
@@ -56,6 +58,7 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 - User management: search, filter by role, suspend or reactivate, change a role (with a confirmation step)
 - All appointments with a status filter
 - Payment audit with Stripe receipt links
+- Messages sent through the Contact page
 
 ## The four technical challenges
 
@@ -110,8 +113,9 @@ All routes live under `/api/v1`. `public` needs no login.
 | Queue | `GET /appointments/queue`, `PATCH /appointments/:id/status` | doctor |
 | Payments | `POST /payments/checkout`, `/payments/confirm`, `GET /payments/mine`, `POST /payments/webhook` | patient / Stripe |
 | Reviews | `POST /reviews` | patient |
+| Contact | `POST /contact` (5 per hour per address) | public |
 | Analytics | `GET /analytics/operator`, `GET /analytics/admin` | doctor / admin |
-| Admin | `GET /admin/doctors`, `PATCH /admin/doctors/:id/status`, `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/appointments`, `GET /admin/payments` | admin |
+| Admin | `GET /admin/doctors`, `PATCH /admin/doctors/:id/status`, `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/appointments`, `GET /admin/payments`, `GET /admin/messages` | admin |
 
 ## Run it on your computer
 
@@ -198,7 +202,6 @@ Be aware of these gaps against the assignment brief:
 - ImgBB image upload (profile and license images are entered as `https` links for now)
 - AI Health Assistant (the navbar link exists but the page does not yet)
 - Profile page for editing a user's own name and phone
-- About, Contact and Departments pages
 - Prescriptions, doctor notes and attendance marking
 - Admin management of departments (the list is fixed in the code)
 - Price-range filter on the doctor search page (the API supports `minFee` and `maxFee`; the form does not show them)

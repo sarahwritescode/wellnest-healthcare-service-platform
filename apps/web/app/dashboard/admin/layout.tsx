@@ -10,6 +10,7 @@ const TABS = [
   { href: "/dashboard/admin/users", label: "Users" },
   { href: "/dashboard/admin/appointments", label: "Appointments" },
   { href: "/dashboard/admin/payments", label: "Payments" },
+  { href: "/dashboard/admin/messages", label: "Messages" },
 ];
 
 // Wraps all admin pages: only admins get in, and they share the same tab bar.
