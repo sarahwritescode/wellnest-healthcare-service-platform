@@ -40,6 +40,7 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 - Doctor profile page with qualifications, clinic, fee and the free time slots
 - Responsive layout (phone, tablet, desktop), navbar and footer
 - Register and login with email and password
+- Profile page (`/profile`, any logged-in role): edit name, phone and picture link, and change the password (the current password is required). Email and role cannot be changed here
 
 ### Patient
 - Book a free slot, add an optional note about the problem
@@ -106,7 +107,7 @@ All routes live under `/api/v1`. `public` needs no login.
 | Area | Routes | Who |
 |---|---|---|
 | Health | `GET /health` | public |
-| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `GET /auth/me` | public / logged in |
+| Auth | `POST /auth/register`, `/auth/login`, `/auth/logout`, `GET /auth/me`, `PATCH /auth/me`, `POST /auth/change-password` | public / logged in |
 | Doctors | `GET /doctors` (search), `GET /doctors/:id` | public |
 | Own profile | `GET /doctors/me`, `PUT /doctors/me` | doctor |
 | Slots | `GET /slots/mine`, `POST /slots`, `PUT /slots/:id`, `DELETE /slots/:id` | doctor |
@@ -203,7 +204,6 @@ Be aware of these gaps against the assignment brief:
 - Google login
 - ImgBB image upload (profile and license images are entered as `https` links for now)
 - A language-model (LLM) version of the health assistant. The current one is keyword-based, and its word lists are in `apps/api/src/services/symptom-matcher.ts`
-- Profile page for editing a user's own name and phone
 - Prescriptions, doctor notes and attendance marking
 - Admin management of departments (the list is fixed in the code)
 - Price-range filter on the doctor search page (the API supports `minFee` and `maxFee`; the form does not show them)

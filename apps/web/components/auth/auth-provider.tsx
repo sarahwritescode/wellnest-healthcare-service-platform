@@ -10,6 +10,7 @@ type AuthContextValue = {
   login: (input: LoginInput) => Promise<PublicUser>;
   register: (input: RegisterInput) => Promise<PublicUser>;
   logout: () => Promise<void>;
+  updateUser: (user: PublicUser) => void; // after the profile is saved, so the navbar shows the new name and picture
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -38,6 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loading,
     login: (input) => send("/auth/login", input),
     register: (input) => send("/auth/register", input),
+    updateUser: setUser,
     logout: async () => {
       await api("/auth/logout", { method: "POST" });
       setUser(null);

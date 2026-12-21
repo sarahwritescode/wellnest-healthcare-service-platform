@@ -13,6 +13,7 @@ const userSchema = new Schema(
     // Lets an admin suspend an account later without deleting it.
     isActive: { type: Boolean, default: true },
     avatarUrl: String,
+    phone: String,
   },
   {
     timestamps: true,

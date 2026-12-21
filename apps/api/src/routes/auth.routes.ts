@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
-import { loginSchema, registerSchema } from "@wellnest/shared";
+import { changePasswordSchema, loginSchema, profileUpdateSchema, registerSchema } from "@wellnest/shared";
 import { validateBody } from "../middleware/validate.middleware";
 import { authenticate } from "../middleware/auth.middleware";
-import { login, logout, me, register } from "../controllers/auth.controller";
+import { changePassword, login, logout, me, register, updateProfile } from "../controllers/auth.controller";
 
 export const authRouter = Router();
 
@@ -22,3 +22,6 @@ authRouter.post("/register", authLimiter, validateBody(registerSchema), register
 authRouter.post("/login", authLimiter, validateBody(loginSchema), login);
 authRouter.post("/logout", logout);
 authRouter.get("/me", authenticate, me);
+authRouter.patch("/me", authenticate, validateBody(profileUpdateSchema), updateProfile);
+// Same limit as login: wrong "current password" guesses are counted.
+authRouter.post("/change-password", authenticate, authLimiter, validateBody(changePasswordSchema), changePassword);

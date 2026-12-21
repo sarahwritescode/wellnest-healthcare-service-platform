@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
-import { AUTH_COOKIE_NAME, type LoginInput, type RegisterInput } from "@wellnest/shared";
+import { AUTH_COOKIE_NAME, type ChangePasswordInput, type LoginInput, type ProfileUpdateInput, type RegisterInput } from "@wellnest/shared";
+import { Slot } from "../models/slot.model";
 import { User } from "../models/user.model";
 import { AppError } from "../utils/app-error";
 import { authCookieMaxAgeMs, authCookieOptions, signToken } from "../utils/token";
@@ -59,4 +60,35 @@ export async function me(req: Request, res: Response): Promise<void> {
   const user = await User.findById(req.user!.id);
   if (!user) throw new AppError(401, "Invalid or expired session");
   res.json({ success: true, message: "Current user", data: { user } });
+}
+
+// A logged-in user edits their own name, phone and picture. The id comes from the login cookie, never from the request.
+export async function updateProfile(req: Request, res: Response): Promise<void> {
+  const input = req.body as ProfileUpdateInput;
+  const user = await User.findById(req.user!.id);
+  if (!user) throw new AppError(401, "Invalid or expired session");
+
+  const renamed = user.name !== input.name;
+  // Optional boxes left empty are cleared.
+  user.set({ phone: undefined, avatarUrl: undefined, ...input });
+  await user.save();
+
+  // Slots copy the doctor's name when they are created, so a new name must be copied to them too.
+  // Past appointments keep the old name on purpose: they are a record of what happened.
+  if (renamed && user.role === "doctor") await Slot.updateMany({ doctor: user._id }, { doctorName: user.name });
+
+  res.json({ success: true, message: "Profile updated", data: { user } });
+}
+
+export async function changePassword(req: Request, res: Response): Promise<void> {
+  const { currentPassword, newPassword } = req.body as ChangePasswordInput;
+  const user = await User.findById(req.user!.id).select("+passwordHash");
+  if (!user) throw new AppError(401, "Invalid or expired session");
+
+  // The current password is asked for again, so someone at an unlocked computer cannot take over the account.
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) throw new AppError(400, "Your current password is not correct");
+
+  user.passwordHash = await bcrypt.hash(newPassword, BCRYPT_COST);
+  await user.save();
+  res.json({ success: true, message: "Password changed" });
 }
