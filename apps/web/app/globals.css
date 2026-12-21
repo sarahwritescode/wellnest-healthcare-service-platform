@@ -73,3 +73,91 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Home page animations ---------- */
+
+/* Sections fade and slide up when they scroll into view (see components/home/reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* A line that draws itself from left to right. */
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-line.is-visible {
+  transform: scaleX(1);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* The heartbeat line in the hero. */
+@keyframes ecg {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-ecg {
+  stroke-dasharray: 600;
+  animation: ecg 3.5s linear infinite;
+}
+
+/* The rotating word in the headline. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-word {
+  animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(84 124 98 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(84 124 98 / 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-line {
+    opacity: 1;
+    transform: none;
+  }
+}
