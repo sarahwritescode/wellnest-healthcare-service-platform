@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler } from "express";
 import { env } from "../config/env";
+import { AppError } from "../utils/app-error";
 
 // Express recognises an error handler by its 4 arguments, so `_next` must stay.
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
@@ -13,7 +14,8 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
 
   res.status(status).json({
     success: false,
-    message: status >= 500 ? "Something went wrong on our side" : (err.message ?? "Request failed"),
+    // AppError messages are written on purpose for users, so they are shown even for 502/503.
+    message: status >= 500 && !(err instanceof AppError) ? "Something went wrong on our side" : (err.message ?? "Request failed"),
     ...(env.NODE_ENV === "development" && status >= 500 && err instanceof Error
       ? { debug: err.message }
       : {}),

@@ -14,6 +14,7 @@ import { reviewRouter } from "./routes/review.routes";
 import { analyticsRouter } from "./routes/analytics.routes";
 import { paymentRouter } from "./routes/payment.routes";
 import { contactRouter } from "./routes/contact.routes";
+import { uploadRouter } from "./routes/upload.routes";
 import { assistantRouter } from "./routes/assistant.routes";
 import { stripeWebhook } from "./controllers/payment.controller";
 import { healthRouter } from "./routes/health.routes";
@@ -39,6 +40,8 @@ app.use(
 );
 // Before express.json: Stripe signs the raw bytes of the request.
 app.post("/api/v1/payments/webhook", express.raw({ type: "application/json" }), stripeWebhook);
+// Pictures are bigger than normal requests, so this route reads its own body (with its own limit).
+app.use("/api/v1/uploads", cookieParser(), requireTrustedOrigin, uploadRouter);
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 app.use(requireTrustedOrigin);

@@ -23,6 +23,8 @@ const envSchema = z.object({
   STRIPE_SECRET_KEY: z.string().startsWith("sk_test_", "must be a Stripe TEST key (sk_test_...)"),
   // Optional: only needed when Stripe itself calls our webhook (after deployment).
   STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
+  // Optional: from imgbb.com (free). Without it, picture upload answers "not set up" and links still work.
+  IMGBB_API_KEY: z.string().min(10).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

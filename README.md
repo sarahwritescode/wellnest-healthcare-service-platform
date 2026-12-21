@@ -40,6 +40,7 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 - Doctor profile page with qualifications, clinic, fee and the free time slots
 - Responsive layout (phone, tablet, desktop), navbar and footer
 - Register and login with email and password
+- Picture upload: profile pictures, doctor photos and license scans are uploaded to **ImgBB** through our own server, so the ImgBB key never reaches the browser. The browser shrinks the picture first, and the server checks the real file type (not just the name) and the size
 - Profile page (`/profile`, any logged-in role): edit name, phone and picture link, and change the password (the current password is required). Email and role cannot be changed here
 
 ### Patient
@@ -117,6 +118,7 @@ All routes live under `/api/v1`. `public` needs no login.
 | Reviews | `POST /reviews` | patient |
 | Contact | `POST /contact` (5 per hour per address) | public |
 | Health assistant | `POST /assistant` (30 per hour per address) | public |
+| Picture upload | `POST /uploads` (20 per hour per address, max 2 MB, PNG/JPEG/WEBP/GIF) | logged in |
 | Analytics | `GET /analytics/operator`, `GET /analytics/admin` | doctor / admin |
 | Admin | `GET /admin/doctors`, `PATCH /admin/doctors/:id/status`, `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/appointments`, `GET /admin/payments`, `GET /admin/messages` | admin |
 
@@ -144,6 +146,7 @@ Copy the values from `.env.example` into two files that are never committed:
 | `CLIENT_URL` | api | The website's address: `http://localhost:3000` locally |
 | `STRIPE_SECRET_KEY` | api | Stripe **test** key, starts with `sk_test_` (live keys are refused) |
 | `STRIPE_WEBHOOK_SECRET` | api | Optional, starts with `whsec_` |
+| `IMGBB_API_KEY` | api | Free key from imgbb.com. Needed for picture upload (links can still be pasted without it) |
 | `TRUST_PROXY_HOPS` | api | `1` on Render, leave unset locally |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | api | Used only by the create-admin script |
 | `SEED_PASSWORD` | api | Password for the demo doctors |
@@ -202,7 +205,6 @@ Open http://localhost:3000. The API runs on http://localhost:4000 (health check 
 Be aware of these gaps against the assignment brief:
 
 - Google login
-- ImgBB image upload (profile and license images are entered as `https` links for now)
 - A language-model (LLM) version of the health assistant. The current one is keyword-based, and its word lists are in `apps/api/src/services/symptom-matcher.ts`
 - Prescriptions, doctor notes and attendance marking
 - Admin management of departments (the list is fixed in the code)

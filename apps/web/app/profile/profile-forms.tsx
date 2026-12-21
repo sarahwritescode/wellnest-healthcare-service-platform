@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { changePasswordSchema, profileUpdateSchema, type PublicUser } from "@wellnest/shared";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Field } from "@/components/auth/field";
+import { UploadField } from "@/components/forms/upload-field";
 import { PasswordField } from "@/components/auth/password-field";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { Button } from "@/components/ui/button";
@@ -60,15 +61,7 @@ function DetailsForm({ user }: { user: PublicUser }) {
 
       <Field label="Full name" name="name" autoComplete="name" defaultValue={user.name} error={errors.name} />
       <Field label="Phone number (optional)" name="phone" type="tel" autoComplete="tel" placeholder="+8801712345678" defaultValue={user.phone} error={errors.phone} />
-      <Field
-        label="Profile picture link (optional)"
-        name="avatarUrl"
-        type="url"
-        placeholder="https://..."
-        defaultValue={user.avatarUrl}
-        error={errors.avatarUrl}
-        onBlur={(e) => /^https:\/\//.test(e.currentTarget.value) && setPreview(e.currentTarget.value)}
-      />
+      <UploadField label="Profile picture (optional)" name="avatarUrl" defaultValue={user.avatarUrl} error={errors.avatarUrl} onValueChange={(url) => setPreview(url.startsWith("https://") ? url : "")} />
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
           Email

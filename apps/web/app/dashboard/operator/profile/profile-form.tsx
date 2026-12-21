@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { DEPARTMENTS, doctorProfileSchema } from "@wellnest/shared";
 import { Field } from "@/components/auth/field";
+import { UploadField } from "@/components/forms/upload-field";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import { Button } from "@/components/ui/button";
 import { ApiError, api } from "@/lib/api";
@@ -88,15 +89,9 @@ export function ProfileForm() {
       </div>
       <Field label="Qualifications" name="qualifications" placeholder="e.g. MBBS, FCPS" defaultValue={profile?.qualifications} error={errors.qualifications} />
       <Field label="License number" name="licenseNumber" defaultValue={profile?.licenseNumber} error={errors.licenseNumber} />
-      <Field
-        label="License document link (optional)"
-        name="licenseDocumentUrl"
-        placeholder="https://..."
-        defaultValue={profile?.licenseDocumentUrl}
-        error={errors.licenseDocumentUrl}
-      />
+      <UploadField label="License document, photo or scan (optional)" name="licenseDocumentUrl" defaultValue={profile?.licenseDocumentUrl} error={errors.licenseDocumentUrl} />
       <Field label="Clinic name (optional)" name="clinicName" defaultValue={profile?.clinicName} error={errors.clinicName} />
-      <Field label="Photo link (optional)" name="imageUrl" placeholder="https://..." defaultValue={profile?.imageUrl} error={errors.imageUrl} />
+      <UploadField label="Your photo (optional)" name="imageUrl" defaultValue={profile?.imageUrl} error={errors.imageUrl} />
       <div>
         <label htmlFor="bio" className="mb-1.5 block text-sm font-medium">
           About you (optional)
