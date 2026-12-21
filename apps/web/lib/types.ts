@@ -94,3 +94,13 @@ export type AdminStats = {
 };
 
 export type AdminMessage = { id: string; name: string; email: string; subject: string; message: string; createdAt: string };
+
+// What the health assistant sends back.
+export type AssistantResult = {
+  emergency: boolean;
+  understood: boolean; // false = no keyword matched, so General Medicine is suggested as a first stop
+  department: string;
+  matches: { department: string; matched: string[] }[];
+  alsoConsider: string | null;
+  doctors: Doctor[];
+};

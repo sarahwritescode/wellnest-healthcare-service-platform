@@ -12,3 +12,4 @@ export * from "./schemas/admin";
 export * from "./schemas/payment";
 export * from "./schemas/review";
 export * from "./schemas/contact";
+export * from "./schemas/assistant";
