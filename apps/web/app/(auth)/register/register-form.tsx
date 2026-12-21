@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { toast } from "sonner";
 import { registerSchema, type RegistrableRole } from "@wellnest/shared";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -22,6 +23,7 @@ export function RegisterForm({ initialRole }: { initialRole: RegistrableRole }) 
   const [role, setRole] = useState<RegistrableRole>(initialRole);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const ready = useHydrated();
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,7 +51,7 @@ export function RegisterForm({ initialRole }: { initialRole: RegistrableRole }) 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       <fieldset>
         <legend className="mb-1.5 text-sm font-medium">I am a</legend>
         <div className="grid grid-cols-2 gap-3">
@@ -77,7 +79,7 @@ export function RegisterForm({ initialRole }: { initialRole: RegistrableRole }) 
       <PasswordField label="Password" name="password" autoComplete="new-password" error={errors.password} />
       <PasswordField label="Confirm password" name="confirmPassword" autoComplete="new-password" error={errors.confirmPassword} />
       <Field label="Profile image link (optional)" name="avatarUrl" type="url" placeholder="https://..." error={errors.avatarUrl} />
-      <Button type="submit" size="lg" className="w-full" disabled={busy}>
+      <Button type="submit" size="lg" className="w-full" disabled={busy || !ready}>
         {busy ? "Creating account..." : "Create account"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { toast } from "sonner";
 import { loginSchema } from "@wellnest/shared";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -16,6 +17,7 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
   const router = useRouter();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const ready = useHydrated();
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); // stop the browser from reloading the page
@@ -36,10 +38,10 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       <Field label="Email" name="email" type="email" autoComplete="email" error={errors.email} />
       <PasswordField label="Password" name="password" autoComplete="current-password" error={errors.password} />
-      <Button type="submit" size="lg" className="w-full" disabled={busy}>
+      <Button type="submit" size="lg" className="w-full" disabled={busy || !ready}>
         {busy ? "Logging in..." : "Login"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">

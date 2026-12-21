@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { contactSchema } from "@wellnest/shared";
@@ -15,6 +16,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const ready = useHydrated();
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,7 +53,7 @@ export function ContactForm() {
 
   return (
     // key: when login finishes, the form is rebuilt so the name and email boxes are filled in.
-    <form key={user?.id ?? "guest"} onSubmit={submit} noValidate className="space-y-5 rounded-2xl border bg-card p-6 md:p-8">
+    <form method="post" key={user?.id ?? "guest"} onSubmit={submit} noValidate className="space-y-5 rounded-2xl border bg-card p-6 md:p-8">
       <h2 className="font-serif text-2xl text-forest">Send a message</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" name="name" autoComplete="name" defaultValue={user?.name} error={errors.name} />
@@ -84,7 +86,7 @@ export function ContactForm() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <Button type="submit" size="lg" disabled={sending}>
+      <Button type="submit" size="lg" disabled={sending || !ready}>
         {sending ? "Sending..." : "Send message"}
       </Button>
     </form>
