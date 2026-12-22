@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Doctor illustration">
+<rect width="200" height="200" fill="#dfeadd"/>
+<circle cx="168" cy="30" r="40" fill="#ffffff" opacity=".35"/><circle cx="24" cy="176" r="46" fill="#ffffff" opacity=".3"/>
+<path d="M62 92 C58 40 142 40 138 92 L146 150 L54 150 Z" fill="#2b1d16"/>
+<path d="M22 200 C22 152 62 136 100 136 C138 136 178 152 178 200 Z" fill="#ffffff"/>
+<path d="M22 200 C22 152 62 136 100 136 C138 136 178 152 178 200" fill="none" stroke="#d6e0d4" stroke-width="2"/>
+<path d="M84 137 L100 168 L116 137 Z" fill="#547C62"/>
+<path d="M84 137 L98 170 M116 137 L102 170" stroke="#d6e0d4" stroke-width="2.4" fill="none"/>
+<path d="M76 142 C70 172 130 172 124 142" fill="none" stroke="#344E3D" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="124" cy="166" r="6.5" fill="#9fb3a4" stroke="#344E3D" stroke-width="3"/>
+<rect x="87" y="108" width="26" height="34" rx="9" fill="#e3b08c"/><rect x="87" y="120" width="26" height="14" fill="#00000014"/>
+<circle cx="66" cy="92" r="7" fill="#e3b08c"/><circle cx="134" cy="92" r="7" fill="#e3b08c"/>
+<ellipse cx="100" cy="88" rx="34" ry="38" fill="#e3b08c"/>
+<path d="M66 88 C62 44 138 44 134 88 C128 68 112 63 100 63 C88 63 72 68 66 88 Z" fill="#2b1d16"/><path d="M66 88 C70 72 90 64 108 66 C92 70 78 78 74 96 Z" fill="#2b1d16"/>
+<circle cx="87" cy="90" r="3.3" fill="#26352B"/><circle cx="113" cy="90" r="3.3" fill="#26352B"/>
+<path d="M80 80 q7 -4 13 0 M107 80 q7 -4 13 0" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+<path d="M100 92 q-3 8 0 11 q3 1 4 -1" stroke="#00000040" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M90 109 Q100 117 110 109" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="102" r="5" fill="#e8806c" opacity=".18"/><circle cx="122" cy="102" r="5" fill="#e8806c" opacity=".18"/>
+</svg>

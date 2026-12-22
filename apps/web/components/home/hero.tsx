@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BadgeCheck, CalendarCheck, CalendarDays, Search, ShieldCheck } from "lucide-react";
 import { DEPARTMENTS } from "@wellnest/shared";
+import { AvatarStack } from "@/components/home/avatar-stack";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -111,7 +112,14 @@ export function Hero() {
             </Button>
           </form>
 
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <div className="mt-7 flex items-center gap-4">
+            <AvatarStack ids={[1, 2, 5, 7, 4]} ring="ring-background" />
+            <p className="text-sm text-muted-foreground">
+              <span className="font-semibold text-forest">Verified specialists</span> across 7 departments, ready to see you.
+            </p>
+          </div>
+
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["Licenses checked by our team", "Secure card payments", "Book in under a minute"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <BadgeCheck className="size-4 text-primary" aria-hidden /> {t}
@@ -194,9 +202,8 @@ export function Hero() {
           {/* floating badges */}
           <Parallax depth={22} className="absolute top-6 -left-3 sm:-left-8">
             <div className="animate-float flex items-center gap-2.5 rounded-2xl border bg-card px-4 py-3 shadow-lg">
-              <span className="flex size-9 items-center justify-center rounded-full bg-secondary text-primary">
-                <BadgeCheck className="size-5" aria-hidden />
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/avatars/doctor-3.svg" alt="" className="size-9 rounded-full object-cover" />
               <span className="text-sm font-semibold text-forest">Verified doctors</span>
             </div>
           </Parallax>

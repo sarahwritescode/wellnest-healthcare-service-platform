@@ -28,6 +28,9 @@ const DOCTORS: [string, Department, string, string, number, number, string][] = 
   ["Dr. Rezaul Islam", "Neurology", "Chattogram", "Harbour Brain & Spine", 65, 18, "MBBS, MD (Neurology)"],
 ];
 
+// The demo doctor pictures are cartoon drawings that live in apps/web/public/avatars on the website.
+const SITE_URL = process.env.SITE_URL ?? "https://wellnest-healthcare-service-platfor.vercel.app";
+
 const password = passwordSchema.safeParse(process.env.SEED_PASSWORD);
 
 async function addSlots(doctorId: Types.ObjectId, doctorName: string, clinicName: string, fee: number) {
@@ -77,6 +80,11 @@ async function main(): Promise<void> {
     await DoctorProfile.updateOne(
       { user: user._id, gender: { $exists: false } },
       { $set: { gender: GENDER_BY_NAME[name], country: "Bangladesh", languages: ["Bengali", "English"] } },
+    );
+    // Give the doctor a picture if they have none (a picture a doctor uploaded themselves is never replaced).
+    await DoctorProfile.updateOne(
+      { user: user._id, $or: [{ imageUrl: { $exists: false } }, { imageUrl: "" }] },
+      { $set: { imageUrl: `${SITE_URL}/avatars/doctor-${index + 1}.svg` } },
     );
     await addSlots(user._id, name, clinicName, fee);
   }

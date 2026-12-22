@@ -27,7 +27,7 @@ These accounts are for marking only and hold no real data.
 
 ## Demo data
 
-The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profiles** created by the seed script, with fake license numbers. The four patient reviews on the home page are **sample text written for the demo**, and the page says so. No real person or clinic is shown.
+The doctor pictures are original cartoon drawings made for this project (`apps/web/public/avatars`), not photos of real people. The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profiles** created by the seed script, with fake license numbers. The four patient reviews on the home page are **sample text written for the demo**, and the page says so. No real person or clinic is shown.
 
 ## Features
 
