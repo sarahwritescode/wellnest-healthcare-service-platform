@@ -28,8 +28,9 @@ const DOCTORS: [string, Department, string, string, number, number, string][] = 
   ["Dr. Rezaul Islam", "Neurology", "Chattogram", "Harbour Brain & Spine", 65, 18, "MBBS, MD (Neurology)"],
 ];
 
-// The demo doctor pictures are cartoon drawings that live in apps/web/public/avatars on the website.
-const SITE_URL = process.env.SITE_URL ?? "https://wellnest-healthcare-service-platfor.vercel.app";
+// The demo doctor pictures are our own cartoon drawings (apps/web/public/avatars). They are served from GitHub through the jsDelivr CDN,
+// so they work even before the website itself is redeployed.
+const AVATAR_BASE = process.env.AVATAR_BASE_URL ?? "https://cdn.jsdelivr.net/gh/sarahwritescode/wellnest-healthcare-service-platform@13c4f11/apps/web/public/avatars";
 
 const password = passwordSchema.safeParse(process.env.SEED_PASSWORD);
 
@@ -84,7 +85,7 @@ async function main(): Promise<void> {
     // Give the doctor a picture if they have none (a picture a doctor uploaded themselves is never replaced).
     await DoctorProfile.updateOne(
       { user: user._id, $or: [{ imageUrl: { $exists: false } }, { imageUrl: "" }] },
-      { $set: { imageUrl: `${SITE_URL}/avatars/doctor-${index + 1}.svg` } },
+      { $set: { imageUrl: `${AVATAR_BASE}/doctor-${index + 1}.svg` } },
     );
     await addSlots(user._id, name, clinicName, fee);
   }
