@@ -10,6 +10,9 @@ export type Doctor = {
   clinicName?: string;
   bio?: string;
   imageUrl?: string;
+  gender?: "male" | "female" | "other";
+  country?: string;
+  languages?: string[];
 };
 
 export type Slot = { id: string; startTime: string; endTime: string; fee: number; mode: "online" | "in-person" };
@@ -47,6 +50,9 @@ export type OwnProfile = {
   clinicName?: string;
   bio?: string;
   imageUrl?: string;
+  gender?: "male" | "female" | "other";
+  country?: string;
+  languages?: string[];
   status: "pending" | "approved" | "rejected";
 };
 

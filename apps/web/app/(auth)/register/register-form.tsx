@@ -40,10 +40,11 @@ export function RegisterForm({ initialRole }: { initialRole: RegistrableRole }) 
       const user = await register(result.data);
       toast.success(
         user.role === "doctor"
-          ? "Account created. Next you will complete your professional profile for approval."
+          ? "Account created. Please complete your doctor profile now so an admin can approve you."
           : `Welcome to Wellnest, ${user.name}`,
       );
-      router.push("/");
+      // A new doctor goes straight to the profile form, because patients cannot find them without it.
+      router.push(user.role === "doctor" ? "/dashboard/operator/profile" : "/");
     } catch (error) {
       toast.error((error as Error).message);
       setBusy(false);

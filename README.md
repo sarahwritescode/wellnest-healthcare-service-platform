@@ -36,7 +36,7 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 - Departments page with the number of verified doctors in each, common reasons to visit, and a link to the filtered doctor list
 - About page (mission, values, how doctors are verified) and Contact page (validated form with a spam trap and rate limit, contact details, OpenStreetMap map; the map location and email address are samples)
 - Health assistant (`/ai-assistant`): the patient describes a problem in their own words and gets a suggested department, the words that were noticed, and up to three real doctors from the site (most experienced first), with an urgent warning for emergency phrases. It works by **keyword matching, not a language model**, needs no API key, and does not save or log what is typed
-- Find Specialists: filter by department and city, sort by fee or experience, paginated results
+- Find Specialists: filter by department, city (type-ahead) and doctor gender, sort by fee or experience, paginated results
 - Doctor profile page with qualifications, clinic, fee and the free time slots
 - Responsive layout (phone, tablet, desktop), navbar and footer
 - Register and login with email and password
@@ -51,7 +51,7 @@ The 10 doctors on the site (`demo.doctorN@example.com`) are **made-up demo profi
 
 ### Doctor (called "operator" in the brief)
 - Dashboard with revenue, appointment count, average rating, and monthly charts
-- Professional profile with license number and license document link (an admin must approve it before patients can see the doctor)
+- Doctor profile that must be completed after registering (a new doctor is taken straight to it): type of doctor, gender, qualifications, experience, country, city, clinic or hospital, license number, fee and a photo, plus optional languages and a short introduction. Type-ahead boxes (department, country, city) and tap-to-add buttons (degrees, languages) make it quick, and everything stays editable. An admin must approve it before patients can see the doctor
 - Create and remove time slots (overlapping slots are refused; booked slots are locked)
 - Patient queue: Upcoming, Awaiting payment, Completed. Start a consultation, then mark it completed
 

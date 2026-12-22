@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Briefcase, GraduationCap, MapPin } from "lucide-react";
+import { ArrowLeft, Briefcase, GraduationCap, Languages, MapPin, User } from "lucide-react";
+import { GENDER_LABELS } from "@wellnest/shared";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { serverApi } from "@/lib/server-api";
@@ -27,6 +28,11 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               <h1 className="font-serif text-3xl text-forest">{doctor.user.name}</h1>
               <p className="font-semibold text-primary">{doctor.department}</p>
               <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+                {doctor.gender && (
+                  <li className="flex items-center gap-2">
+                    <User className="size-4" aria-hidden /> {GENDER_LABELS[doctor.gender]}
+                  </li>
+                )}
                 <li className="flex items-center gap-2">
                   <GraduationCap className="size-4" aria-hidden /> {doctor.qualifications}
                 </li>
@@ -36,7 +42,13 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 <li className="flex items-center gap-2">
                   <MapPin className="size-4" aria-hidden /> {doctor.clinicName ? `${doctor.clinicName}, ` : ""}
                   {doctor.city}
+                  {doctor.country ? `, ${doctor.country}` : ""}
                 </li>
+                {!!doctor.languages?.length && (
+                  <li className="flex items-center gap-2">
+                    <Languages className="size-4" aria-hidden /> Speaks {doctor.languages.join(", ")}
+                  </li>
+                )}
               </ul>
             </div>
           </div>

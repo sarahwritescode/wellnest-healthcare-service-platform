@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Briefcase, MapPin } from "lucide-react";
+import { GENDER_LABELS } from "@wellnest/shared";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { Button } from "@/components/ui/button";
 import type { Doctor } from "@/lib/types";
@@ -12,7 +13,10 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         <DoctorPhoto name={doctor.user.name} imageUrl={doctor.imageUrl} />
         <div className="min-w-0">
           <h2 className="font-serif text-xl text-forest">{doctor.user.name}</h2>
-          <p className="text-sm font-semibold text-primary">{doctor.department}</p>
+          <p className="text-sm font-semibold text-primary">
+            {doctor.department}
+            {doctor.gender && <span className="font-normal text-muted-foreground"> · {GENDER_LABELS[doctor.gender]}</span>}
+          </p>
           <p className="truncate text-sm text-muted-foreground">{doctor.qualifications}</p>
         </div>
       </div>
@@ -23,6 +27,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         <li className="flex items-center gap-2">
           <MapPin className="size-4" aria-hidden /> {doctor.clinicName ? `${doctor.clinicName}, ` : ""}
           {doctor.city}
+          {doctor.country ? `, ${doctor.country}` : ""}
         </li>
       </ul>
       <div className="mt-auto flex items-center justify-between pt-5">

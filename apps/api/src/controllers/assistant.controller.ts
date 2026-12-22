@@ -5,7 +5,7 @@ import { User } from "../models/user.model";
 import { analyseProblem } from "../services/symptom-matcher";
 
 // Same public fields as the doctor search. License details are never sent.
-const PUBLIC_FIELDS = "user department city consultationFee experienceYears qualifications clinicName bio imageUrl";
+const PUBLIC_FIELDS = "user department city consultationFee experienceYears qualifications clinicName bio imageUrl gender country languages";
 
 // The patient's text is used only to work out an answer. It is not saved and not logged.
 export async function suggestDoctors(req: Request, res: Response): Promise<void> {

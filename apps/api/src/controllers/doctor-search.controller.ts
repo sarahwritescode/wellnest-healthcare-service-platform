@@ -8,7 +8,7 @@ import { AppError } from "../utils/app-error";
 import { escapeRegex } from "../utils/escape-regex";
 
 // Only these fields are shown to the public. License details stay private.
-const PUBLIC_FIELDS = "user department city consultationFee experienceYears qualifications clinicName bio imageUrl";
+const PUBLIC_FIELDS = "user department city consultationFee experienceYears qualifications clinicName bio imageUrl gender country languages";
 
 const SORT_ORDERS = {
   newest: { createdAt: -1 },
@@ -18,7 +18,7 @@ const SORT_ORDERS = {
 } as const;
 
 export async function searchDoctors(_req: Request, res: Response): Promise<void> {
-  const { search, department, city, minFee, maxFee, sort, page, limit } = res.locals.query as DoctorSearch;
+  const { search, department, city, gender, minFee, maxFee, sort, page, limit } = res.locals.query as DoctorSearch;
 
   // Only active accounts that still have the doctor role are shown.
   const visible = await User.find({ role: "doctor", isActive: true }).distinct("_id");
@@ -29,6 +29,7 @@ export async function searchDoctors(_req: Request, res: Response): Promise<void>
     conditions.push({ user: { $in: matches } });
   }
   if (department) conditions.push({ department });
+  if (gender) conditions.push({ gender });
   if (city) conditions.push({ city: new RegExp(`^${escapeRegex(city)}`, "i") });
   if (minFee !== undefined) conditions.push({ consultationFee: { $gte: minFee } });
   if (maxFee !== undefined) conditions.push({ consultationFee: { $lte: maxFee } });

@@ -31,9 +31,8 @@ export async function saveMyProfile(req: Request, res: Response): Promise<void> 
   existing.set({
     // Optional fields left out of the request are cleared.
     licenseDocumentUrl: undefined,
-    clinicName: undefined,
     bio: undefined,
-    imageUrl: undefined,
+    languages: undefined,
     ...input,
     ...(needsReview && { status: "pending" }),
   });

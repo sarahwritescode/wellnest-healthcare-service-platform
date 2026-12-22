@@ -61,7 +61,7 @@ export function OperatorOverview() {
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-secondary p-4">
-          <p className="flex-1 text-sm">Welcome! Fill in your professional profile and license so an admin can approve you.</p>
+          <p className="flex-1 text-sm">Welcome! Tell patients who you are: your type of doctor, qualifications, gender, location and photo. Then an admin can approve you.</p>
           <Button asChild size="sm">
             <Link href="/dashboard/operator/profile">Create my profile</Link>
           </Button>

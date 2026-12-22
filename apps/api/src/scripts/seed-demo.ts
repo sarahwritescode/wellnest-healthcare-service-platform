@@ -2,13 +2,19 @@
 // Set SEED_PASSWORD in apps/api/.env, then run: pnpm --filter @wellnest/api seed
 import bcrypt from "bcryptjs";
 import type { Types } from "mongoose";
-import { passwordSchema, type Department } from "@wellnest/shared";
+import { passwordSchema, type Department, type Gender } from "@wellnest/shared";
 import { connectDatabase, disconnectDatabase } from "../config/database";
 import { DoctorProfile } from "../models/doctor-profile.model";
 import { Slot } from "../models/slot.model";
 import { User } from "../models/user.model";
 
 // name, department, city, clinic, fee in dollars, years of experience, qualifications
+const GENDER_BY_NAME: Record<string, Gender> = {
+  "Dr. Farhana Rahman": "female", "Dr. Imran Chowdhury": "male", "Dr. Nusrat Jahan": "female", "Dr. Tanvir Hasan": "male",
+  "Dr. Sabrina Karim": "female", "Dr. Arif Mahmud": "male", "Dr. Priya Das": "female", "Dr. Kamal Uddin": "male",
+  "Dr. Mehjabin Alam": "female", "Dr. Rezaul Islam": "male",
+};
+
 const DOCTORS: [string, Department, string, string, number, number, string][] = [
   ["Dr. Farhana Rahman", "Cardiology", "Dhaka", "Greenview Heart Centre", 60, 14, "MBBS, MD (Cardiology)"],
   ["Dr. Imran Chowdhury", "Neurology", "Dhaka", "Lakeside Neuro Clinic", 70, 11, "MBBS, FCPS (Neurology)"],
@@ -66,6 +72,11 @@ async function main(): Promise<void> {
         },
       },
       { upsert: true },
+    );
+    // Also fill the newer fields on demo doctors that were created before they existed.
+    await DoctorProfile.updateOne(
+      { user: user._id, gender: { $exists: false } },
+      { $set: { gender: GENDER_BY_NAME[name], country: "Bangladesh", languages: ["Bengali", "English"] } },
     );
     await addSlots(user._id, name, clinicName, fee);
   }

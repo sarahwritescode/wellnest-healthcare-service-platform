@@ -33,3 +33,18 @@ export const APPOINTMENT_STATUSES = ["pending", "confirmed", "in-progress", "com
 export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
 export const PAYMENT_STATUSES = ["unpaid", "paid"] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export const GENDERS = ["male", "female", "other"] as const;
+export type Gender = (typeof GENDERS)[number];
+export const GENDER_LABELS: Record<Gender, string> = { male: "Male", female: "Female", other: "Other" };
+
+// Suggestions only: they speed up typing in the doctor profile form. Doctors can still type anything else.
+export const COUNTRY_SUGGESTIONS = [
+  "Bangladesh", "India", "Pakistan", "Nepal", "Sri Lanka", "United Kingdom", "United States", "Canada",
+  "Australia", "United Arab Emirates", "Saudi Arabia", "Malaysia", "Singapore",
+] as const;
+export const CITY_SUGGESTIONS = [
+  "Dhaka", "Chattogram", "Sylhet", "Rajshahi", "Khulna", "Barishal", "Rangpur", "Mymensingh", "Cumilla", "Gazipur", "Narayanganj",
+] as const;
+export const QUALIFICATION_SUGGESTIONS = ["MBBS", "BDS", "MD", "MS", "FCPS", "MRCP", "FRCS", "DCH", "DDV", "PhD"] as const;
+export const LANGUAGE_SUGGESTIONS = ["Bengali", "English", "Hindi", "Urdu", "Arabic"] as const;
