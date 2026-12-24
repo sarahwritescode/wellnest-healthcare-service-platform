@@ -204,7 +204,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 16v12M16 22h12' stroke='%23547c62' stroke-width='2' stroke-linecap='round' opacity='0.22'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(to left, black, transparent 55%);
-  mask-image: linear-gradient(to left, black, transparent 55%);
+  /* no mask-image here: it makes sticky bars flicker on Android. A gradient laid over the pattern fades it instead. */
+  background-image:
+    linear-gradient(90deg, #f7f5ef 0%, #f0f3ea 35%, rgb(236 241 232 / 0) 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 16v12M16 22h12' stroke='%23547c62' stroke-width='2' stroke-linecap='round' opacity='0.22'/%3E%3C/svg%3E");
 }

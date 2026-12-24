@@ -65,12 +65,13 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       {/* soft background shapes */}
-      <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 size-[420px] rounded-full bg-secondary blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute right-0 bottom-0 size-[360px] rounded-full bg-primary/10 blur-3xl" />
+      {/* soft glows made with gradients (a CSS blur filter on big shapes makes Android phones flicker) */}
+      <div aria-hidden className="pointer-events-none absolute -top-32 -left-32 size-[520px] bg-[radial-gradient(closest-side,var(--secondary),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-0 bottom-0 size-[460px] bg-[radial-gradient(closest-side,rgb(84_124_98/0.12),transparent)]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 py-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         {/* ---- left: words ---- */}
-        <div>
+        <div className="min-w-0">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-card/80 px-4 py-1.5 text-sm font-medium text-forest">
             <span className="animate-pulse-ring size-2 rounded-full bg-primary" aria-hidden />
             Verified doctors. Real appointments.
@@ -112,9 +113,9 @@ export function Hero() {
             </Button>
           </form>
 
-          <div className="mt-7 flex items-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
             <AvatarStack ids={[1, 2, 5, 7, 4]} ring="ring-background" />
-            <p className="text-sm text-muted-foreground">
+            <p className="min-w-0 flex-1 basis-56 text-sm text-muted-foreground">
               <span className="font-semibold text-forest">Verified specialists</span> across 7 departments, ready to see you.
             </p>
           </div>
@@ -129,7 +130,8 @@ export function Hero() {
         </div>
 
         {/* ---- right: interactive picture ---- */}
-        <div onMouseMove={onMove} onMouseLeave={onLeave} className="relative mx-auto h-[480px] w-full max-w-[520px] sm:h-[540px]">
+        {/* on phones the box grows with the card (big text sizes need more room); from sm up it is a fixed size */}
+        <div onMouseMove={onMove} onMouseLeave={onLeave} className="relative mx-auto w-full max-w-[520px] pt-16 pb-28 sm:h-[540px] sm:py-0">
           <div className="absolute inset-0 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-secondary via-[#d4e4d3] to-primary/50 shadow-xl">
             {/* dot pattern */}
             <div
@@ -152,8 +154,8 @@ export function Hero() {
           </div>
 
           {/* the booking card */}
-          <Parallax depth={8} className="absolute inset-0 flex items-center justify-center">
-            <div className="w-[290px] rounded-3xl border bg-card p-5 shadow-2xl">
+          <Parallax depth={8} className="relative flex justify-center sm:absolute sm:inset-0 sm:items-center">
+            <div className="w-full max-w-[290px] rounded-3xl border bg-card p-5 shadow-2xl">
               <div className="mb-4 flex items-center gap-2 font-serif text-lg text-forest">
                 <CalendarDays className="size-5 text-primary" aria-hidden /> Pick a time
               </div>
@@ -190,7 +192,7 @@ export function Hero() {
                   </button>
                 ))}
               </div>
-              <Button asChild className="w-full">
+              <Button asChild className="h-auto min-h-9 w-full py-2.5 text-center whitespace-normal">
                 <Link href="/doctors">
                   Find a doctor for {days[day]?.label ?? "today"}, {TIMES[time]}
                 </Link>
