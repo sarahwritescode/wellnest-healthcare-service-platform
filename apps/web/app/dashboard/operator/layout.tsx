@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RequireRole } from "@/components/auth/require-role";
+import { PageHeader } from "@/components/layout/page-header";
 import { DashboardNav } from "@/components/dashboard/dashboard-nav";
 
 export const metadata: Metadata = { title: "Doctor Dashboard | Wellnest" };
@@ -15,8 +16,8 @@ const TABS = [
 export default function OperatorLayout({ children }: { children: React.ReactNode }) {
   return (
     <RequireRole role="doctor">
-      <div className="mx-auto max-w-5xl px-5 py-12 md:px-8">
-        <h1 className="mb-6 font-serif text-4xl text-forest">Doctor dashboard</h1>
+      <PageHeader title="Doctor dashboard" className="[&>div]:py-8 md:[&>div]:py-10" />
+      <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">
         <DashboardNav tabs={TABS} />
         {children}
       </div>

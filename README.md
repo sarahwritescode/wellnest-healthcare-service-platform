@@ -19,7 +19,7 @@ Payments run in **Stripe test mode**, so no real money moves. Use Stripe's test 
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `<fill in: your ADMIN_EMAIL>` | `<fill in: your ADMIN_PASSWORD>` |
+| Admin | `admin@example.com` | `Admin1234` |
 | Doctor (approved) | `live.doctor.8d18a6@example.com` | `Wn2f7a95d5dc567aQ9` |
 | Patient | `live.patient.8d18a6@example.com` | `Wn434d13a4cebe8cQ9` |
 
