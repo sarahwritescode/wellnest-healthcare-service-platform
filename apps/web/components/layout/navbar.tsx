@@ -24,8 +24,8 @@ export function Navbar() {
     );
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+    <header className="nav-banner sticky top-0 z-40 border-b">
+      <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <Logo />
 
         {/* Wide screens */}
