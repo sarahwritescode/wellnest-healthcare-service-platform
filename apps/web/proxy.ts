@@ -18,7 +18,8 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(login);
 }
 
-// Only these private areas are checked. Public pages, /api and static files are never touched.
+// Only these private areas are checked. The doctor list (/doctors) stays public, but a single doctor's page needs a login.
+// Public pages, /api and static files are never touched.
 export const config = {
-  matcher: ["/dashboard/:path*", "/profile", "/payment/:path*"],
+  matcher: ["/dashboard/:path*", "/profile", "/payment/:path*", "/doctors/:id"],
 };

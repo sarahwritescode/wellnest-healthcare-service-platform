@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Briefcase, GraduationCap, Languages, MapPin, User } from "lucide-react";
-import { GENDER_LABELS } from "@wellnest/shared";
+import { AUTH_COOKIE_NAME, GENDER_LABELS } from "@wellnest/shared";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { serverApi } from "@/lib/server-api";
@@ -10,7 +11,10 @@ import type { Doctor, Slot } from "@/lib/types";
 // [id] in the folder name means: /doctors/anything shows this page, with that id.
 export default async function DoctorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { status, data } = await serverApi(`/doctors/${encodeURIComponent(id)}`);
+  // A doctor's page is for logged-in users: pass the login cookie on to Express, which checks it.
+  const token = (await cookies()).get(AUTH_COOKIE_NAME)?.value;
+  const { status, data } = await serverApi(`/doctors/${encodeURIComponent(id)}`, token ? `${AUTH_COOKIE_NAME}=${token}` : undefined);
+  if (status === 401 || status === 403) redirect(`/login?next=${encodeURIComponent(`/doctors/${id}`)}`);
   if (status === 404) notFound();
   if (status !== 200) throw new Error("Could not load the doctor");
   const { doctor, slots } = data as { doctor: Doctor; slots: Slot[] };

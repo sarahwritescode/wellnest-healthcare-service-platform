@@ -14,5 +14,6 @@ doctorRouter.get("/", validateQuery(doctorSearchSchema), searchDoctors);
 doctorRouter.get("/me", authenticate, authorize("doctor"), getMyProfile);
 doctorRouter.put("/me", authenticate, authorize("doctor"), validateBody(doctorProfileSchema), saveMyProfile);
 
+// A doctor's full page, with their free times, is for logged-in users only (any role).
 // Keep this last, otherwise "me" would be read as a doctor's id.
-doctorRouter.get("/:id", getDoctor);
+doctorRouter.get("/:id", authenticate, getDoctor);
