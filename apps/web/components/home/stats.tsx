@@ -10,7 +10,7 @@ export function Stats({ doctors, departments }: { doctors: number; departments: 
   ].filter((item) => item.value > 0);
 
   return (
-    <section className="bg-forest py-16 text-white">
+    <section className="bg-deep py-16 text-white">
       <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-10 px-5 text-center md:grid-cols-4 md:px-8">
         {items.map((item, i) => (
           <Reveal key={item.label} delay={i * 100}>

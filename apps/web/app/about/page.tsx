@@ -87,7 +87,7 @@ export default function AboutPage() {
                 <Reveal delay={i * 150} className="text-center">
                   <span className="relative mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
                     <Icon className="size-7" aria-hidden />
-                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">
+                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-deep text-xs font-bold text-white">
                       {i + 1}
                     </span>
                   </span>

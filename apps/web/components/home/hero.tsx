@@ -132,7 +132,7 @@ export function Hero() {
         {/* ---- right: interactive picture ---- */}
         {/* on phones the box grows with the card (big text sizes need more room); from sm up it is a fixed size */}
         <div onMouseMove={onMove} onMouseLeave={onLeave} className="relative mx-auto w-full max-w-[520px] pt-16 pb-28 sm:h-[540px] sm:py-0">
-          <div className="absolute inset-0 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-secondary via-[#d4e4d3] to-primary/50 shadow-xl">
+          <div className="absolute inset-0 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-secondary via-[#d4e4d3] dark:via-[#2b4234] to-primary/50 shadow-xl">
             {/* dot pattern */}
             <div
               aria-hidden

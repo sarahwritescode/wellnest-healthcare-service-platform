@@ -26,7 +26,7 @@ export function HowItWorks() {
                 <Reveal delay={i * 150} className="group text-center">
                   <span className="relative mx-auto mb-5 flex size-16 items-center justify-center rounded-full border-4 border-secondary bg-primary text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110">
                     <Icon className="size-7" aria-hidden />
-                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">{i + 1}</span>
+                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-deep text-xs font-bold text-white">{i + 1}</span>
                   </span>
                   <h3 className="font-serif text-xl text-forest">{title}</h3>
                   <p className="mx-auto mt-2 max-w-[16rem] text-sm text-muted-foreground">{text}</p>
