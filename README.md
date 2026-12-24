@@ -20,8 +20,10 @@ Payments run in **Stripe test mode**, so no real money moves. Use Stripe's test 
 | Role | Email | Password |
 |---|---|---|
 | Admin | `<fill in: your ADMIN_EMAIL>` | `<fill in: your ADMIN_PASSWORD>` |
-| Doctor (approved) | `demo.doctor1@example.com` (also `demo.doctor2` to `demo.doctor10`) | `<fill in: your SEED_PASSWORD>` |
-| Patient | Register a new account at `/register` (takes 10 seconds) | your own |
+| Doctor (approved) | `live.doctor.8d18a6@example.com` | `Wn2f7a95d5dc567aQ9` |
+| Patient | `live.patient.8d18a6@example.com` | `Wn434d13a4cebe8cQ9` |
+
+The 10 demo doctors (`demo.doctor1@example.com` to `demo.doctor10@example.com`) are for browsing. You can also register a new patient or doctor at `/register`.
 
 These accounts are for marking only and hold no real data.
 
@@ -36,7 +38,7 @@ The doctor pictures are original cartoon drawings made for this project (`apps/w
 - Departments page with the number of verified doctors in each, common reasons to visit, and a link to the filtered doctor list
 - About page (mission, values, how doctors are verified) and Contact page (validated form with a spam trap and rate limit, contact details, OpenStreetMap map; the map location and email address are samples)
 - Health assistant (`/ai-assistant`): the patient describes a problem in their own words and gets a suggested department, the words that were noticed, and up to three real doctors from the site (most experienced first), with an urgent warning for emergency phrases. It works by **keyword matching, not a language model**, needs no API key, and does not save or log what is typed
-- Find Specialists: filter by department, city (type-ahead) and doctor gender, sort by fee or experience, paginated results
+- Find Specialists: filter by department, city (type-ahead), doctor gender and fee range (min and max), sort by fee or experience, paginated results
 - Doctor profile page with qualifications, clinic, fee and the free time slots
 - Responsive layout (phone, tablet, desktop), navbar and footer
 - Register and login with email and password
@@ -208,5 +210,4 @@ Be aware of these gaps against the assignment brief:
 - A language-model (LLM) version of the health assistant. The current one is keyword-based, and its word lists are in `apps/api/src/services/symptom-matcher.ts`
 - Prescriptions, doctor notes and attendance marking
 - Admin management of departments (the list is fixed in the code)
-- Price-range filter on the doctor search page (the API supports `minFee` and `maxFee`; the form does not show them)
 - Dark mode, PDF invoice and wishlist (optional extras)

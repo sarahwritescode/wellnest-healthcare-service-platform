@@ -8,7 +8,7 @@ import type { Doctor, Pagination } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Find Specialists | Wellnest" };
 
-const FILTERS = ["department", "city", "gender", "sort", "page"];
+const FILTERS = ["department", "city", "gender", "minFee", "maxFee", "sort", "page"];
 
 export default async function DoctorsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[]>> }) {
   // Take only the values we know from the address.

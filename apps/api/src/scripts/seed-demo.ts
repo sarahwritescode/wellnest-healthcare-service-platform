@@ -34,20 +34,23 @@ const AVATAR_BASE = process.env.AVATAR_BASE_URL ?? "https://cdn.jsdelivr.net/gh/
 
 const password = passwordSchema.safeParse(process.env.SEED_PASSWORD);
 
+// Makes sure the doctor has free times for each of the next 7 days (two a day). Times that already exist are left alone,
+// so running the script again simply tops the calendar up.
 async function addSlots(doctorId: Types.ObjectId, doctorName: string, clinicName: string, fee: number) {
-  const upcoming = await Slot.exists({ doctor: doctorId, startTime: { $gt: new Date() } });
-  if (upcoming) return;
-  const slots = [];
+  const wanted = [];
   for (let day = 1; day <= 7; day++) {
     for (const hourUtc of [4, 9]) {
       const startTime = new Date();
       startTime.setUTCDate(startTime.getUTCDate() + day);
       startTime.setUTCHours(hourUtc, 0, 0, 0);
       const endTime = new Date(startTime.getTime() + 30 * 60_000);
-      slots.push({ doctor: doctorId, doctorName, clinicName, startTime, endTime, fee, mode: hourUtc === 4 ? "in-person" : "online" });
+      wanted.push({ doctor: doctorId, doctorName, clinicName, startTime, endTime, fee, mode: hourUtc === 4 ? "in-person" : "online" });
     }
   }
-  await Slot.insertMany(slots);
+  const have = await Slot.find({ doctor: doctorId, startTime: { $in: wanted.map((s) => s.startTime) } }).distinct("startTime");
+  const taken = new Set(have.map((d) => d.getTime()));
+  const missing = wanted.filter((s) => !taken.has(s.startTime.getTime()));
+  if (missing.length) await Slot.insertMany(missing);
 }
 
 async function main(): Promise<void> {
